@@ -38,15 +38,20 @@ function initializeDirectory(directory) {
   const buttons = [...controls.querySelectorAll("button")];
   const projects = [...directory.querySelectorAll("[data-kind]")];
   const status = directory.querySelector("[data-filter-status]");
+  const search = directory.querySelector("#project-search");
+  const empty = directory.querySelector("[data-empty-projects]");
+  const texts = new Map(projects.map(project => [project, project.querySelector(".lab-item-copy").textContent.toLowerCase()]));
   function filter(group) {
+    const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const chosen = buttons.find(button => button.dataset.group === group) || buttons[0];
     for (const button of buttons) button.setAttribute("aria-pressed", String(button === chosen));
     let count = 0;
     for (const project of projects) {
       const included = chosen.dataset.group === "repositories" ? project.hasAttribute("data-repository") : project.dataset.kind === chosen.dataset.group;
-      project.hidden = chosen.dataset.group !== "all" && !included;
+      project.hidden = (chosen.dataset.group !== "all" && !included) || !words.every(word => texts.get(project).includes(word));
       if (!project.hidden) count++;
     }
+    empty.hidden = count !== 0;
     status.textContent = "显示 " + count + " 个项目";
   }
   controls.addEventListener("click", event => {
@@ -60,8 +65,26 @@ function initializeDirectory(directory) {
     filter(group);
   });
   function syncFilter() {
-    filter(new URL(window.location.href).searchParams.get("group"));
+    const params = new URL(window.location.href).searchParams;
+    search.value = params.get("q") || "";
+    filter(params.get("group"));
   }
+  search.addEventListener("input", () => {
+    const url = new URL(location.href);
+    if (search.value.trim()) url.searchParams.set("q", search.value);
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    filter(url.searchParams.get("group"));
+  });
+  empty.querySelector("button").addEventListener("click", () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("q");
+    url.searchParams.delete("group");
+    history.pushState(null, "", url);
+    syncFilter();
+    search.focus();
+  });
+  search.parentElement.hidden = false;
   syncFilter();
   window.addEventListener("popstate", syncFilter);
   controls.hidden = false;

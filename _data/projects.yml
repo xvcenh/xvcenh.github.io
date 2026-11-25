@@ -94,3 +94,16 @@
   tag: ROBOTICS / ROS 2
   caption: 轮腿机器人的全栈遥测系统，从 STM32 和 CAN 总线到 ROS 2 与实时 Web 仪表盘。
   repo: https://github.com/xvcenh/wheel-leg
+
+- name: 对班
+  id: duiban
+  group: repositories
+  image: lab-duiban.webp
+  image_alt: 插图中的瑞河铁桥与水面灯光
+  preview_order: 7
+  tag: 插图小说
+  caption: 沈一鸣的六月一日对应陈雾的六月十三日。沿任一视角阅读，或在同一次换带处跳到对方的章节。
+  demo: https://xvcenh.github.io/duiban/
+  demo_label: 阅读沈一鸣视角
+  edition: {title: 阅读陈雾视角, url: "https://xvcenh.github.io/duiban/chen.html"}
+  repo: https://github.com/xvcenh/duiban

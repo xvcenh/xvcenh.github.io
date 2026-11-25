@@ -156,3 +156,7 @@
   .lab-screen img { transition: transform .35s ease; }
   .lab-screen:hover img { transform: scale(1.025); }
 }
+
+.lab-search:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-bottom: 1.25rem; }
+.lab-search label { font-weight: 600; }
+.lab-search input { max-width: 100%; width: 23rem; padding: .6rem .85rem; font: inherit; border: 1px solid #839487; border-radius: 4px; background: #fff; color: #24392d; }

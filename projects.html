@@ -43,6 +43,11 @@ permalink: /projects/
       <button type="button" data-group="repositories" aria-pressed="false">开源仓库 <b>{{ repositories.size }}</b></button>
     </div>
   </header>
+  <div class="lab-search" hidden>
+    <label for="project-search">查找项目</label>
+    <input id="project-search" type="search" placeholder="项目名称、技术或关键词" autocomplete="off">
+  </div>
+  <p data-empty-projects hidden>没有找到符合条件的项目。<button type="button">清除筛选</button></p>
   <div class="lab-index-grid">
     {% for project in site.data.projects %}
       {% if project.demo contains '://' %}{% assign target = project.demo %}{% elsif project.demo %}{% assign target = project.demo | relative_url %}{% else %}{% assign target = project.repo %}{% endif %}
@@ -53,7 +58,7 @@ permalink: /projects/
         </div>
         <div class="lab-item-copy">
           <small>{{ project.tag }}</small><h3><a href="{{ target }}">{{ project.name | escape }}</a></h3><p>{{ project.caption }}</p>
-          <div class="lab-links">{% if project.demo %}<a href="{{ target }}">打开实验 <span aria-hidden="true">↗</span></a>{% endif %}{% if project.edition %}<a href="{{ project.edition.url | relative_url }}">{{ project.edition.title }} <span aria-hidden="true">↗</span></a>{% endif %}{% if project.repo %}<a href="{{ project.repo }}">GitHub 源码 <span aria-hidden="true">↗</span></a>{% endif %}</div>
+          <div class="lab-links">{% if project.demo %}<a href="{{ target }}">{{ project.demo_label | default: "打开实验" }} <span aria-hidden="true">↗</span></a>{% endif %}{% if project.edition %}<a href="{% if project.edition.url contains "://" %}{{ project.edition.url }}{% else %}{{ project.edition.url | relative_url }}{% endif %}">{{ project.edition.title }} <span aria-hidden="true">↗</span></a>{% endif %}{% if project.repo %}<a href="{{ project.repo }}">GitHub 源码 <span aria-hidden="true">↗</span></a>{% endif %}</div>
         </div>
       </article>
     {% endfor %}
