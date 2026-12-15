@@ -1,0 +1,348 @@
+---
+layout: default
+title: 《吞噬之潮》开发进度确认
+description: 对照本地开发记录、历史会话、导出试玩与测试结果，确认《吞噬之潮》截至 2026 年 12 月 15 日的美术、代码与待收口事项。
+permalink: /devour-tide/progress/
+section: 项目
+---
+<link rel="stylesheet" href="{{ '/assets/css/devour-progress.css' | relative_url }}">
+
+<article class="tide-progress">
+  <header class="progress-hero">
+    <div class="progress-hero-art" aria-hidden="true"></div>
+    <div class="wrap progress-hero-inner">
+      <div class="progress-hero-copy">
+        <p class="progress-kicker"><span></span> DEVOUR TIDE / STATUS AUDIT</p>
+        <p class="progress-edition">PROJECT NOTE 04 / 2026.12.15</p>
+        <h1>开发进度<br><em>确认</em></h1>
+        <p class="progress-deck">美术已有完整角色成果，代码已有可运行 Godot 主线。当前不是“从零开发”，而是进入资源收口、缺陷修复与整局验收阶段。</p>
+        <div class="progress-actions">
+          <a class="button primary" href="{{ '/devour-tide/anime/' | relative_url }}">打开公开试玩 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#verification">查看核验依据 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="progress-stamp" aria-label="本次状态摘要">
+        <span>核对基准</span>
+        <strong>12 / 15</strong>
+        <p>历史记录 + 工程产物<br>+ 自动化回归</p>
+        <b>STATUS: IN CONSOLIDATION</b>
+      </aside>
+    </div>
+    <div class="progress-hero-caption wrap">
+      <span>封面素材：《吞噬之潮》角色美术图册修订版，2026.12.08</span>
+      <span>公开版仍为 Phaser 0.4.0</span>
+    </div>
+  </header>
+
+  <section class="status-band" aria-labelledby="status-title">
+    <div class="wrap">
+      <div class="status-band-head">
+        <div>
+          <p class="section-code"><span></span> EXECUTIVE READOUT</p>
+          <h2 id="status-title">一句话结论</h2>
+        </div>
+        <p>项目已有可展示、可试玩、可回归的主体，但最新美术线与代码线尚未完成最终合并验收；公开版本与本地主开发版本也不是同一代。</p>
+      </div>
+      <div class="signal-grid">
+        <div class="signal art-signal">
+          <span class="signal-index">A</span>
+          <p class="signal-label">美术线</p>
+          <strong>主体完成，资产未全量收口</strong>
+          <p>13 条可操作角色已切到粗描边贴纸风；200 件装备图标、24 个透明穿戴部件和 8 件进化挂件已交付。</p>
+          <b>下一步：非可操作物种、场景与全部挂件逐件审稿</b>
+        </div>
+        <div class="signal code-signal">
+          <span class="signal-index">B</span>
+          <p class="signal-label">代码线</p>
+          <strong>Godot 主线可运行，存在已知失败项</strong>
+          <p>体型引擎、AI、菜单、升星进化、装备挂件、潜水员开场与性能优化均已进入试玩包。</p>
+          <b>下一步：锁定最新提交，修复多头鲨上方头部索敌并完成全量审查</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap metric-section" aria-label="已确认的核心数字">
+    <div class="metric">
+      <strong>13 / 13</strong>
+      <span>可操作角色</span>
+      <p>贴纸风裸鱼已逐条接入并交付试玩</p>
+    </div>
+    <div class="metric">
+      <strong>200</strong>
+      <span>装备图标</span>
+      <p>背包、详情、槽位与正式选卡共用</p>
+    </div>
+    <div class="metric">
+      <strong>24 + 8</strong>
+      <span>穿戴 / 进化部件</span>
+      <p>透明部件与专属进化挂件分开管理</p>
+    </div>
+    <div class="metric">
+      <strong>13</strong>
+      <span>常规回归脚本</span>
+      <p>12 月初多个试玩快照均报告通过</p>
+    </div>
+  </section>
+
+  <div class="wrap progress-layout">
+    <nav class="progress-nav" aria-label="页面章节">
+      <p>CONTENTS</p>
+      <a href="#art">01 美术进度</a>
+      <a href="#code">02 代码进度</a>
+      <a href="#risks">03 待收口事项</a>
+      <a href="#next">04 下一阶段</a>
+      <a href="#verification">05 核验依据</a>
+    </nav>
+
+    <div class="progress-body">
+      <section id="art" class="progress-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-code"><span></span> ART PIPELINE</p>
+            <h2>美术开发：<br>从角色定稿进入全资产统一</h2>
+          </div>
+          <span class="status-chip done">角色主体已交付</span>
+        </div>
+
+        <figure class="art-feature">
+          <a href="{{ '/assets/img/devour-artbook-02.png' | relative_url }}" target="_blank" rel="noopener">
+            <img src="{{ '/assets/img/devour-artbook-02.png' | relative_url }}" width="1708" height="975" alt="飞鱼粗描边贴纸风的侧视装配图、分件和同号连接点爆炸图">
+          </a>
+          <figcaption>
+            <span>飞鱼侧视装配与连接点爆炸图</span>
+            <small>角色美术图册修订版 / 2026.12.08</small>
+          </figcaption>
+        </figure>
+
+        <div class="evidence-columns">
+          <div>
+            <h3>已经确认完成</h3>
+            <ul class="check-list">
+              <li><strong>13 条可操作角色完成贴纸版重做。</strong>飞鱼、小丑鱼、鳐鱼、河豚、电鳗、海马、蝴蝶鱼、沙丁鱼和可操作鲨鱼等均已接入，统一粗描边、大色块、分段躯干和明确关节。</li>
+              <li><strong>角色可动结构已拆分。</strong>眼睛、上下颚、身体分段、胸鳍、背鳍、尾柄和尾鳍独立装配；两侧使用同号挂点，并标清绘制层级。</li>
+              <li><strong>左右转向与成长已实测。</strong>游动周期、转向翻面、张嘴、眨眼、成长姿态和小尺寸可读性均进入桌面与竖屏检查。</li>
+              <li><strong>美术审核机制已建立。</strong>项目开发规范加入独立审美审核要求，以多头鲨的粗描边、大色块和清晰关节关系作为后续统一基准。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>装备与 Boss 视觉</h3>
+            <ul class="check-list">
+              <li><strong>200 件装备图标已重绘。</strong>12 月 3 日交付，桌面 1152×648 与竖屏 390×760 均检查过 200 个图标加载。</li>
+              <li><strong>鱼身穿戴与 UI 图标已经解耦。</strong>局内使用独立的透明挂件、解剖挂点和前后遮挡，不再把图鉴小图标直接贴在鱼身上。</li>
+              <li><strong>首批 24 个透明穿戴部件完成。</strong>头盔、上下颚、项圈、尾环、炮台、绞盘、目镜、鳍甲与变异组织均已分型接入。</li>
+              <li><strong>8 件专属进化挂件和多种补给图标完成。</strong>装备支持 Lv.1–3、双件进化与 3/5 件流派共鸣的视觉变化。</li>
+              <li><strong>多头鲨支持 4 头与 30 头装配展示。</strong>头部类型、颜色、大小、弧形分布、曲线颈部和随头数变化的躯干已经形成专门管线。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="open-note">
+          <span>仍需注意</span>
+          <p>“13 条可操作角色完成”不等于“全部游戏美术完成”。200 件基础装备仍有大量部件按类型组合复用；其余遭遇生物、精英、守卫、六海域场景和 UI 动效，尚未看到一份与 13 条角色同等级的逐项最终签核清单。</p>
+        </div>
+      </section>
+
+      <section id="code" class="progress-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-code"><span></span> CODE PIPELINE</p>
+            <h2>代码开发：<br>Godot 已经是实际主开发线</h2>
+          </div>
+          <span class="status-chip active">可试玩 / 待总验收</span>
+        </div>
+
+        <p class="lead-copy">公开网页仍运行 Phaser 0.4.0，但 12 月 1 日以后主要开发、美术接入、性能测量和新试玩包都落在 Godot 4.5.1。后续应以 Godot 作为唯一正式主线，Phaser 仅承担现有公开版与紧急修复。</p>
+
+        <div class="code-facts">
+          <div>
+            <span>体型系统</span>
+            <strong>四层体型引擎已完成渐进式重构</strong>
+            <p>目录定义、个体状态、尺寸结算与双体裁决统一管理；吞食、啃咬、碰撞、钩索和牵引共用同一套尺寸口径。</p>
+          </div>
+          <div>
+            <span>构筑系统</span>
+            <strong>装备、升星、进化与共鸣已可试玩</strong>
+            <p>总容量 11–14 件，装备 Lv.1–3，8 条进化配方，支持 3/5 件流派共鸣；精英掉落与成长选卡接入同一事务。</p>
+          </div>
+          <div>
+            <span>AI 与开场</span>
+            <strong>追猎、逃生、反杀和潜水员抓捕已接入</strong>
+            <p>捕食者会按相对体型切换意图，目标记忆延长到约 2.8 秒；小鱼面对 2 名潜水员，大型幼体会面对 3 人围捕。</p>
+          </div>
+          <div>
+            <span>性能</span>
+            <strong>中位帧进入预算，P95 仍未达标</strong>
+            <p>鱼体网格缓存和野生鱼上限把中位帧压到 14–16 ms，但固定场景 P95 仍约 17–22 ms，不能宣称稳定 60 FPS。</p>
+          </div>
+        </div>
+
+        <div class="timeline" aria-label="代码里程碑">
+          <div class="timeline-item">
+            <time datetime="2026-12-01">12.01</time>
+            <div>
+              <strong>核心系统重构</strong>
+              <p>体型引擎分三次提交完成，随后调整追猎 AI、菜单、镜头与航路提示。</p>
+              <code>b80997c / 862866f / 34f2ec7</code>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <time datetime="2026-12-02">12.02–03</time>
+            <div>
+              <strong>玩法与试玩包集中落地</strong>
+              <p>反制与奖励、升星进化、装备挂件、渔网与潜水员开场、装备图标、性能优化逐版导出。</p>
+              <code>d2640ca / 309fd9a / e7691d7 / 09f916c / 1997ba2</code>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <time datetime="2026-12-08">12.08</time>
+            <div>
+              <strong>13 条贴纸风角色全部接入</strong>
+              <p>Windows 试玩包通过启动检查；成长、装备挂点与移动回归通过，但多头鲨上方头部专项索敌仍然失败。</p>
+            </div>
+          </div>
+          <div class="timeline-item current">
+            <time datetime="2026-12-15">12.15</time>
+            <div>
+              <strong>全量代码审查进行中</strong>
+              <p>历史记录显示另有一条“审查全部代码”任务正在核对最新工程与旧副本，需要以该任务的最终提交、失败项和回归结果作为本轮收口基线。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="risks" class="progress-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-code"><span></span> OPEN ITEMS</p>
+            <h2>现在不能误判为“已完成”的事项</h2>
+          </div>
+          <span class="status-chip risk">4 项需收口</span>
+        </div>
+
+        <div class="risk-list">
+          <article>
+            <b>P0</b>
+            <div>
+              <h3>多头鲨上方头部索敌失败</h3>
+              <p>12 月 8 日试玩包与上一版均可复现。它属于正式 Boss 行为的专项逻辑缺陷，不能只以“其他回归通过”覆盖。</p>
+            </div>
+            <span>代码缺陷</span>
+          </article>
+          <article>
+            <b>P0</b>
+            <div>
+              <h3>P95 帧时间仍未稳定 ≤ 16.6 ms</h3>
+              <p>中位帧已经进入 60 FPS 预算，但复杂场景慢帧仍会冒出。发布前需要在固定种子和真实航行两种场景复测。</p>
+            </div>
+            <span>性能验收</span>
+          </article>
+          <article>
+            <b>P1</b>
+            <div>
+              <h3>尚缺真人完整 20 分钟流程验收</h3>
+              <p>已有固定种子、自动操作、存档恢复和专项流程验证；连续自然游玩、全部结局、无尽接续和手机真机仍未形成最终报告。</p>
+            </div>
+            <span>整局 QA</span>
+          </article>
+          <article>
+            <b>P1</b>
+            <div>
+              <h3>全资产签核清单尚未形成</h3>
+              <p>角色主体已经定稿，但其余生物、Boss、场景、道具局内挂件和界面动效仍需逐项标记“专用素材 / 组合复用 / 待重绘”。</p>
+            </div>
+            <span>美术收口</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="next" class="progress-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-code"><span></span> NEXT BUILD</p>
+            <h2>后续开发建议</h2>
+          </div>
+          <span class="status-chip next">先收口，再扩内容</span>
+        </div>
+
+        <ol class="roadmap">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>锁定唯一基线</h3>
+              <p>恢复香橙派连接，记录最新 commit、工作树状态、可运行 PCK/EXE 与资源目录；把 12 月 15 日全量代码审查的结论写成唯一交接清单。</p>
+              <b>完成条件：任何对话都能指向同一提交和同一试玩包</b>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>关闭阻断项</h3>
+              <p>修复多头鲨上方头部索敌，补对应回归；重新测量 1152×648、2560×1334 与 390×760 的中位帧和 P95。</p>
+              <b>完成条件：专项缺陷关闭，P95 达到预算，常规与装备回归全部通过</b>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>做一局完整垂直切片</h3>
+              <p>从实验母船出逃到珊瑚浅海守卫，跑通吞食成长、首批装备、精英夺取、选卡进化、存档恢复和无尽入口。</p>
+              <b>完成条件：桌面与 390px 手机各完成一次自然通关并留存录像与日志</b>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <h3>再扩六海域与发布包</h3>
+              <p>垂直切片稳定后，再统一剩余敌人、六海域、结局和全部装备视觉。公开网页届时从 Phaser 0.4.0 切到 Godot Web 导出。</p>
+              <b>完成条件：网页、Windows、Android 三端同版本，版本页与美术清单同步更新</b>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="verification" class="progress-section verification-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-code"><span></span> EVIDENCE</p>
+            <h2>本次核对依据与边界</h2>
+          </div>
+          <span class="status-chip evidence">2026.12.15</span>
+        </div>
+
+        <div class="evidence-table" role="table" aria-label="进度核验来源">
+          <div role="row">
+            <span role="cell">本地工程记录</span>
+            <p role="cell">11 月 18–25 日的 Phaser 0.4.0、Godot 主玩法、道具创造模式和美术进度文档。</p>
+            <b role="cell">可读 / 已核对</b>
+          </div>
+          <div role="row">
+            <span role="cell">历史会话</span>
+            <p role="cell">12 月 1–8 日的美术、代码、试玩包、性能测量、提交号、图册交付与未通过专项用例。</p>
+            <b role="cell">已检索 / 已交叉核对</b>
+          </div>
+          <div role="row">
+            <span role="cell">自动化回归</span>
+            <p role="cell">Phaser 物理、结局、无尽和专项浏览器回归；Godot 历史记录中的 13 项常规回归与装备专项。</p>
+            <b role="cell">历史结果 / 本轮复查 Phaser</b>
+          </div>
+          <div role="row">
+            <span role="cell">公开站点</span>
+            <p role="cell">页面返回 200，Android 0.4.0 与 Windows 下载入口可访问；公开版本仍是 Phaser。</p>
+            <b role="cell">2026.12.15 在线验证</b>
+          </div>
+          <div role="row">
+            <span role="cell">远程工程</span>
+            <p role="cell">本次访问 192.168.3.88 超时，因此未直接读取香橙派当前分支；最新提交以正在进行的全量代码审查为准。</p>
+            <b role="cell">受环境限制</b>
+          </div>
+        </div>
+
+        <div class="verification-actions">
+          <a class="button primary" href="{{ '/devour-tide/anime/' | relative_url }}">查看当前公开版 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/xvcenh/xvcenh.github.io">查看站点源码 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
